@@ -1,0 +1,17 @@
+# M4 16GB Memory-Safe Configuration (YOLO11)
+# For Apple Silicon M4 with 16GB RAM - prevents memory leaks
+
+model: yolo11n
+device: mps
+deterministic: false
+workers: 0
+epochs: 200
+patience: 100
+close_mosaic: 30
+optimizer: AdamW
+lr0: 0.0015
+amp: true
+tensorboard: false
+plots: false
+data_config: configs/dataset.yaml
+output_dir: ./outputs/train_yolo11_m4_safe

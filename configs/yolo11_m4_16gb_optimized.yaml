@@ -1,0 +1,65 @@
+# YOLO11 Training Configuration - Apple Silicon M4 (16GB)
+# Optimized for: M4 chip with 16GB unified memory
+# Best balance between speed and memory efficiency
+
+# Model
+model: yolo11n
+
+# Training - Optimized for M4 16GB
+epochs: 200
+batch: 16       # Optimal for 16GB (reduce to 8 if other apps running)
+imgsz: 640      # Standard size
+
+# Learning Rate (optimized for M4)
+lr0: 0.0015     # Slightly higher than standard for faster convergence
+lrf: 0.1
+momentum: 0.937
+weight_decay: 0.0005
+
+# Warmup
+warmup_epochs: 4.0      # Balanced warmup for M4
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# Optimizer
+optimizer: AdamW        # Better performance on M4 MPS than SGD
+
+# Augmentation - Selective (balance RAM vs accuracy)
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+mosaic: 1.0             # Keep mosaic (important for accuracy)
+mixup: 0.05             # Light mixup (saves RAM but adds variety)
+copy_paste: 0.0         # Disabled to save RAM
+
+# Training - M4 optimized
+patience: 100
+save_period: 10
+workers: 3              # 3 workers (balance between 2 and 4)
+seed: 42
+amp: true               # Mixed precision for MPS
+cache: false            # Disabled for 16GB (prevents swap)
+
+# Device-specific for M4
+device: mps             # Force MPS usage
+deterministic: false    # Faster, non-deterministic on M4
+
+# Validation
+val_split: val
+conf: 0.5
+iou: 0.5
+
+# Paths
+data_config: configs/dataset.yaml
+output_dir: ./outputs/train_yolo11_m4_optimized
+
+# Monitoring
+tensorboard: false      # Disable to save RAM (use CSV instead)
+plots: true             # Keep plots for analysis

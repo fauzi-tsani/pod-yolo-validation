@@ -1,0 +1,60 @@
+# YOLO12 Training Configuration - Local (Apple Silicon)
+# Optimized for: M4 MPS, 16GB unified memory
+
+# Model
+model: yolo12n
+
+# Training - Conservative for limited RAM
+epochs: 200
+batch: 16       # Can reduce to 8 if OOM
+imgsz: 640      # Reduce to 512 if OOM
+
+# Learning Rate (lower for stability)
+lr0: 0.001
+lrf: 0.1
+momentum: 0.937
+weight_decay: 0.0005
+
+# Warmup
+warmup_epochs: 5.0      # Longer warmup for stability
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# Optimizer
+optimizer: SGD
+
+# Augmentation - Reduced to save RAM
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.0              # Disabled to save RAM
+copy_paste: 0.0         # Disabled to save RAM
+
+# Training - Memory-optimized
+patience: 100
+save_period: 10
+workers: 2              # Reduced from 8 (saves 4-6GB RAM)
+seed: 42
+amp: true               # Mixed precision for MPS
+cache: false            # Disabled to save RAM (critical for 16GB systems)
+
+# Validation
+val_split: val
+conf: 0.5
+iou: 0.5
+
+# Paths
+data_config: configs/dataset.yaml
+output_dir: ./outputs/train
+
+# TensorBoard (optional - disable to save RAM)
+tensorboard: true
+plots: true

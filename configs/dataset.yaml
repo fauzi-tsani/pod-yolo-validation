@@ -1,0 +1,18 @@
+# YOLO12 Dataset Configuration
+# Update paths and classes according to your dataset
+
+# Dataset root path
+path: ./data
+
+# Train/val/test splits (relative to path)
+train: images/train
+val: images/val
+test: images/test
+
+# Class names (update based on your dataset)
+names:
+  0: person
+  1: package
+
+# Number of classes
+nc: 2

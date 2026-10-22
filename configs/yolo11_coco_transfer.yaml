@@ -1,0 +1,72 @@
+# YOLO11n Transfer Learning from COCO
+# Strategy: COCO Pretraining → Fine-tune for Person + Package
+# 
+# This config leverages COCO's 300K+ person annotations to address
+# class imbalance in our dataset (7.4:1 package:person ratio)
+
+# Model - COCO-pretrained
+model: yolo11n.pt  # Loads COCO-pretrained weights automatically
+
+# Training - Transfer Learning Optimized
+epochs: 100         # Fewer epochs needed (COCO gives good initialization)
+batch: 16
+imgsz: 640
+
+# Learning Rate - Lower for fine-tuning
+lr0: 0.0005         # Lower than standard (0.0015) to preserve COCO knowledge
+lrf: 0.1
+momentum: 0.937
+weight_decay: 0.0005
+
+# Warmup - Shorter (COCO weights already good)
+warmup_epochs: 1.0  # Shorter warmup (vs 3.0 for training from scratch)
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# Optimizer
+optimizer: AdamW    # Better for fine-tuning
+
+# Augmentation - Lighter (preserve COCO features)
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.05         # Light mixup (preserve COCO person features)
+copy_paste: 0.0
+
+# Training - Transfer Learning
+patience: 30        # Early stopping (COCO converges faster)
+save_period: 5
+workers: 0          # Memory-safe
+seed: 42
+amp: true
+cache: false
+
+# Device-specific
+device: mps
+deterministic: false
+
+# Validation
+val_split: val
+conf: 0.5
+iou: 0.5
+
+# Paths
+data_config: configs/dataset.yaml
+output_dir: ./outputs/transfer_learning
+
+# Monitoring
+tensorboard: false
+plots: true
+
+# Transfer Learning Specific
+# These help preserve COCO knowledge while adapting to custom dataset
+freeze_bn: false    # Don't freeze batch norm (allow adaptation)
+freeze_backbone: false  # Fine-tune all layers (COCO gives good init)

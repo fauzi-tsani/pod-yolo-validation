@@ -1,0 +1,68 @@
+# YOLO11 Training Configuration - M4 16GB (Memory-Safe)
+# Fixed version: Prevents memory accumulation during training
+# Use this if you experience increasing RAM usage per epoch
+
+# Model
+model: yolo11n
+
+# Training - Memory-optimized
+epochs: 200
+batch: 16
+imgsz: 640
+
+# Learning Rate
+lr0: 0.0015
+lrf: 0.1
+momentum: 0.937
+weight_decay: 0.0005
+
+# Warmup
+warmup_epochs: 4.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# Optimizer
+optimizer: AdamW
+
+# Augmentation - Reduced for memory safety
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.0              # DISABLED (causes memory buildup)
+copy_paste: 0.0
+
+# Training - CRITICAL MEMORY FIXES
+patience: 100
+save_period: 10
+workers: 0              # DISABLED (prevents all data loader memory issues)
+seed: 42
+amp: true
+cache: false            # Keep disabled
+
+# Device-specific
+device: mps
+deterministic: false
+
+# Memory management
+close_mosaic: 30        # Disable mosaic in last 30 epochs (reduces memory)
+
+# Validation
+val_split: val
+conf: 0.5
+iou: 0.5
+
+# Paths
+data_config: configs/dataset.yaml
+output_dir: ./outputs/train_yolo11_m4_safe
+
+# Monitoring - DISABLED to save memory
+tensorboard: false
+plots: false            # DISABLED (save memory)

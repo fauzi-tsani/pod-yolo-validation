@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">POD Detector</string>
+    <string name="camera_permission_required">Camera permission is required</string>
+    <string name="capture_failed">Capture failed: %1$s</string>
+    <string name="checking_pod">Checking POD&#8230;</string>
+    <string name="capture_pod">Capture POD</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="select_gallery">Select Gallery</string>
+    <string name="capture_proof">Capture proof of delivery</string>
+    <string name="capture_or_gallery">Take a photo or choose an existing POD image</string>
+    <string name="gallery_decode_failed">Could not read selected image</string>
+    <string name="model_not_ready">Model not ready: add pod_yolo11n.onnx to app/src/main/assets</string>
+    <string name="detector_unavailable">Detector unavailable</string>
+    <string name="use_video">Use Video</string>
+    <string name="start_live">Live Detection</string>
+    <string name="stop_live">Stop Live Detect</string>
+    <string name="live_active">Live detection active — show person + package</string>
+    <string name="video_valid_found">Valid POD frame found: %1$d%% confidence (%2$d frames checked)</string>
+    <string name="video_failed">Could not read selected video</string>
+    <string name="home_title">POD Detector</string>
+    <string name="home_back">Home</string>
+    <string name="back">Back</string>
+    <string name="history_button">History</string>
+    <string name="history_title">Capture History</string>
+    <string name="no_captures">No captures yet</string>
+    <string name="video_result_title">Video Result</string>
+    <string name="photo_result_title">Photo Result</string>
+    <string name="video_type">Video</string>
+    <string name="photo_type">Photo</string>
+    <string name="task_list_subtitle">Select a delivery to capture proof of delivery</string>
+    <string name="pod_rule_hint">POD rule: valid only when both person AND package are detected</string>
+    <string name="arrive_button">Arrive</string>
+    <string name="confirm_delivery">Confirm Delivery</string>
+    <string name="retake">Retake</string>
+</resources>

@@ -1,0 +1,71 @@
+# YOLO12 Training Configuration - Apple Silicon OPTIMIZED
+# Optimized for: M1/M2/M3/M4 Max/Ultra with 32GB+ unified memory
+# Use this config if you have 32GB or more RAM for faster training
+
+# Model
+model: yolo12n
+
+# Training - Aggressive for high-end Apple Silicon
+epochs: 200
+batch: 32       # Larger batch for 32GB+ RAM (reduce to 16 if OOM)
+imgsz: 640
+
+# Learning Rate (slightly higher for faster convergence)
+lr0: 0.002      # Higher LR for faster training
+lrf: 0.1
+momentum: 0.937
+weight_decay: 0.0005
+
+# Warmup
+warmup_epochs: 3.0      # Shorter warmup (stable on MPS)
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# Optimizer
+optimizer: AdamW        # Better for MPS than SGD
+
+# Augmentation - Full augmentation (you have RAM for it)
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.1              # Enabled (you have RAM)
+copy_paste: 0.1         # Enabled (you have RAM)
+
+# Training - Performance-optimized
+patience: 100
+save_period: 5          # Save more frequently
+workers: 4              # More workers (faster data loading)
+seed: 42
+amp: true               # Mixed precision (bfloat16 on M3/M4)
+cache: true             # Cache images (you have RAM!)
+cache_type: ram         # Use RAM cache (faster than disk)
+
+# Device-specific
+device: mps             # Force MPS usage
+deterministic: false    # Faster, non-deterministic
+
+# Validation
+val_split: val
+conf: 0.5
+iou: 0.5
+
+# Paths
+data_config: configs/dataset.yaml
+output_dir: ./outputs/train_optimized
+
+# Monitoring
+tensorboard: true
+plots: true
+
+# Advanced MPS optimizations
+# These are passed to ultralytics trainer
+half: false             # Don't use FP16 on MPS (unstable)
+# bfloat16: true        # Use BF16 on M3/M4 (uncomment if supported)

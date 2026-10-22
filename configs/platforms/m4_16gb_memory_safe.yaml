@@ -1,0 +1,29 @@
+# M4 16GB Memory-Safe Configuration (YOLO12)
+# For Apple Silicon M4 with 16GB RAM - prevents memory leaks
+# Docs: https://github.com/ultralytics/ultralytics/issues/memory-mps
+
+# Model
+model: yolo12n
+
+# Platform: M4 16GB (MPS)
+device: mps
+deterministic: false
+
+# Memory-safe overrides
+workers: 0
+epochs: 200
+patience: 100
+close_mosaic: 30
+
+# Optimizer optimized for MPS
+optimizer: AdamW
+lr0: 0.0015
+amp: true
+
+# Disable heavy monitoring to save memory
+tensorboard: false
+plots: false
+
+# Paths
+data_config: configs/dataset.yaml
+output_dir: ./outputs/train_m4_safe

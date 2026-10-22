@@ -1,0 +1,49 @@
+# YOLO12 Training Configuration
+# Model selection: yolo12n, yolo12s, yolo12m, yolo12l, yolo12x
+model: yolo12n
+
+# Training hyperparameters
+epochs: 100
+batch: 16
+imgsz: 640
+lr0: 0.001
+lrf: 0.1
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# Optimizer
+optimizer: SGD
+
+# Augmentation
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.0
+copy_paste: 0.2
+
+# Training settings
+patience: 50
+save_period: 10
+workers: 2      # Reduced from 8 to save RAM
+seed: 42
+amp: true
+
+# Validation settings
+val_split: val
+conf: 0.5
+iou: 0.5
+
+# Paths
+data_config: configs/dataset.yaml
+output_dir: ./outputs/train

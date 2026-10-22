@@ -1,0 +1,15 @@
+# Google Colab Configuration
+# Optimized for free/Colab GPU - fast training
+
+model: yolo12n
+device: cuda
+workers: 4
+epochs: 100
+patience: 50
+optimizer: SGD
+lr0: 0.0015
+amp: true
+tensorboard: true
+plots: true
+data_config: configs/dataset.yaml
+output_dir: ./outputs/train_colab
